@@ -1,321 +1,110 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MY CASER — Открытие кейсов CS2</title>
-  <style>
-    :root {
-      --bg: #0f1219;
-      --card: #181d29;
-      --card-hover: #202738;
-      --accent: #ff9800;
-      --accent-hover: #ffa726;
-      --text: #f3f4f6;
-      --muted: #9ca3af;
-      --blue: #4b69ff;
-      --purple: #8847ff;
-      --pink: #d32ce6;
-      --red: #eb4b4b;
-      --gold: #ffd700;
-    }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
-    body { background: var(--bg); color: var(--text); min-height: 100vh; padding-bottom: 40px; }
-
-    header {
-      background: #141822;
-      border-bottom: 1px solid #252c3d;
-      padding: 14px 20px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      position: sticky;
-      top: 0;
-      z-index: 10;
-    }
-    .logo { font-weight: 900; font-size: 20px; letter-spacing: 1px; color: var(--accent); }
-    .logo span { color: #fff; }
-    .balance-box {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      background: #1d2333;
-      padding: 6px 12px;
-      border-radius: 10px;
-      border: 1px solid #2d364d;
-    }
-    .balance-amount { font-weight: 700; color: #4ade80; }
-    .btn-topup {
-      background: var(--accent);
-      color: #000;
-      border: none;
-      border-radius: 6px;
-      padding: 4px 10px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .container { max-width: 960px; margin: 0 auto; padding: 20px 16px; }
-    h2 { font-size: 18px; margin-bottom: 14px; color: #e5e7eb; }
-
-    .cases-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 16px;
-      margin-bottom: 30px;
-    }
-    .case-card {
-      background: var(--card);
-      border: 1px solid #262e40;
-      border-radius: 14px;
-      padding: 18px;
-      text-align: center;
-      cursor: pointer;
-      transition: 0.2s;
-    }
-    .case-card:hover, .case-card.active {
-      background: var(--card-hover);
-      border-color: var(--accent);
-      transform: translateY(-2px);
-    }
-    .case-icon { font-size: 52px; margin-bottom: 10px; }
-    .case-title { font-weight: 700; font-size: 17px; margin-bottom: 6px; }
-    .case-price {
-      display: inline-block;
-      background: rgba(255, 152, 0, 0.15);
-      color: var(--accent);
-      padding: 4px 12px;
-      border-radius: 8px;
-      font-weight: 700;
-      font-size: 14px;
-    }
-
-    .roulette-section {
-      background: var(--card);
-      border: 1px solid #262e40;
-      border-radius: 16px;
-      padding: 20px;
-      margin-bottom: 30px;
-      text-align: center;
-    }
-    .roulette-window {
-      position: relative;
-      width: 100%;
-      height: 130px;
-      background: #0b0e14;
-      border-radius: 12px;
-      overflow: hidden;
-      margin: 16px 0;
-      border: 1px solid #2a3347;
-    }
-    .roulette-pointer {
-      position: absolute;
-      top: 0;
-      bottom: 0;
-      left: 50%;
-      width: 3px;
-      background: var(--accent);
-      box-shadow: 0 0 10px var(--accent);
-      z-index: 5;
-      transform: translateX(-50%);
-    }
-    .roulette-track {
-      display: flex;
-      height: 100%;
-      align-items: center;
-      will-change: transform;
-    }
-    .slot-item {
-      flex: 0 0 130px;
-      height: 110px;
-      margin: 0 5px;
-      background: #161b26;
-      border-radius: 10px;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      padding: 8px;
-      border-bottom: 4px solid var(--blue);
-      user-select: none;
-    }
-    .slot-emoji { font-size: 36px; margin-bottom: 6px; }
-    .slot-name { font-size: 11px; font-weight: 600; text-align: center; line-height: 1.2; }
-
-    .btn-open {
-      background: var(--accent);
-      color: #000;
-      border: none;
-      padding: 14px 32px;
-      font-size: 16px;
-      font-weight: 800;
-      border-radius: 12px;
-      cursor: pointer;
-      transition: 0.2s;
-      width: 100%;
-      max-width: 300px;
-    }
-    .btn-open:hover { background: var(--accent-hover); }
-    .btn-open:disabled { opacity: 0.5; cursor: not-allowed; }
-
-    .items-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
-      gap: 12px;
-      margin-bottom: 30px;
-    }
-    .item-card {
-      background: var(--card);
-      border-radius: 12px;
-      padding: 12px;
-      text-align: center;
-      border-bottom: 4px solid var(--blue);
-    }
-    .item-card .emoji { font-size: 34px; margin-bottom: 6px; }
-    .item-card .name { font-size: 12px; font-weight: 600; margin-bottom: 4px; }
-    .item-card .price { font-size: 12px; color: #4ade80; font-weight: 700; }
-    .btn-sell {
-      margin-top: 8px;
-      width: 100%;
-      padding: 5px;
-      border: none;
-      border-radius: 6px;
-      background: #283147;
-      color: #fff;
-      font-size: 11px;
-      cursor: pointer;
-    }
-    .btn-sell:hover { background: #ef4444; }
-
-    .rarity-blue { border-bottom-color: var(--blue) !important; }
-    .rarity-purple { border-bottom-color: var(--purple) !important; }
-    .rarity-pink { border-bottom-color: var(--pink) !important; }
-    .rarity-red { border-bottom-color: var(--red) !important; }
-    .rarity-gold { border-bottom-color: var(--gold) !important; }
-
-    .modal {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.8);
-      z-index: 50;
-      justify-content: center;
-      align-items: center;
-      padding: 16px;
-    }
-    .modal.show { display: flex; }
-    .modal-box {
-      background: #181d29;
-      border: 1px solid #333d54;
-      border-radius: 16px;
-      padding: 24px;
-      max-width: 340px;
-      width: 100%;
-      text-align: center;
-    }
-    .modal-emoji { font-size: 64px; margin: 12px 0; }
-    .modal-actions { display: flex; gap: 10px; margin-top: 18px; }
-    .modal-actions button {
-      flex: 1;
-      padding: 10px;
-      border: none;
-      border-radius: 8px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .btn-keep { background: #2d364d; color: #fff; }
-    .btn-sell-now { background: #22c55e; color: #000; }
-  </style>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NULGRAIDER</title>
+<style>
+:root{--bg:#0c0f16;--card:#151a26;--light:#1e2536;--brd:#283147;--gold:#ffd700;--grn:#22c55e;--red:#ef4444;--txt:#f3f4f6;--mut:#9ca3af}
+*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,-apple-system,sans-serif}
+body{background:var(--bg);color:var(--txt);padding-bottom:30px}
+header{background:#111520;border-bottom:1px solid var(--brd);padding:14px 16px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:21px;font-weight:900;letter-spacing:1px}.nul{color:var(--gold);text-shadow:0 0 12px rgba(255,215,0,.4)}.grd{color:#fff}
+.bal{display:flex;align-items:center;gap:8px;background:var(--light);padding:6px 10px;border-radius:10px;border:1px solid var(--brd);font-weight:800;color:var(--grn)}
+.topup{background:var(--gold);color:#000;border:none;border-radius:6px;padding:4px 8px;font-weight:800;cursor:pointer}
+.box{max-width:500px;margin:0 auto;padding:16px 14px}
+.card{background:var(--card);border:1px solid var(--brd);border-radius:18px;padding:20px 14px;margin-bottom:14px;text-align:center}
+.wheel{position:relative;width:240px;height:240px;margin:0 auto 14px;display:flex;align-items:center;justify-content:center}
+.ring{position:absolute;inset:0;border-radius:50%;background:conic-gradient(var(--grn) 0deg 171deg,#1f273a 171deg 360deg)}
+.inner{position:relative;width:196px;height:196px;border-radius:50%;background:#10141f;border:2px solid var(--brd);display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:2}
+.ch{font-size:32px;font-weight:900}.wp{font-size:13px;color:var(--gold);font-weight:700;margin-top:4px}
+.orbit{position:absolute;inset:-8px;border-radius:50%;z-index:5;pointer-events:none}
+.ptr{position:absolute;top:-4px;left:50%;transform:translateX(-50%);border-left:11px solid transparent;border-right:11px solid transparent;border-top:20px solid var(--gold);filter:drop-shadow(0 0 6px var(--gold))}
+.st{min-height:24px;font-weight:800;font-size:15px;margin-bottom:12px}.win{color:var(--grn)}.lose{color:var(--red)}
+.go{width:100%;padding:14px;border:none;border-radius:12px;background:linear-gradient(135deg,#ffd700,#f59e0b);color:#000;font-size:16px;font-weight:900;cursor:pointer}
+.go:disabled{opacity:.5}
+.grp{text-align:left;margin-bottom:14px}.grp label{display:flex;justify-content:space-between;font-size:13px;color:var(--mut);margin-bottom:6px;font-weight:600}
+input{width:100%;background:#0d111a;border:1px solid var(--brd);border-radius:10px;padding:11px;color:#fff;font-size:16px;font-weight:800;margin-bottom:8px;outline:none}
+.row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.btn{background:var(--light);border:1px solid var(--brd);color:#fff;padding:10px;border-radius:10px;font-weight:700;cursor:pointer}
+.btn.act{border-color:var(--gold);color:var(--gold);background:rgba(255,215,0,.15)}
+.btn.actg{border-color:var(--grn);color:var(--grn);background:rgba(34,197,94,.15)}
+</style>
 </head>
 <body>
-
-  <header>
-    <div class="logo">MY<span>CASER</span></div>
-    <div class="balance-box">
-      <span class="balance-amount" id="balance">1000 ₽</span>
-      <button class="btn-topup" onclick="topUp()">+500 ₽</button>
+<header>
+  <div class="logo"><span class="nul">NUL</span><span class="grd">GRAIDER</span></div>
+  <div class="bal"><span id="b">1000 ₽</span><button class="topup" onclick="add()">+500</button></div>
+</header>
+<div class="box">
+  <div class="card">
+    <div class="wheel">
+      <div class="ring" id="r"></div>
+      <div class="orbit" id="o"><div class="ptr"></div></div>
+      <div class="inner"><div class="ch" id="c">47.5%</div><div class="wp" id="w">Выигрыш: 200 ₽</div></div>
     </div>
-  </header>
-
-  <div class="container">
-    <h2>1. Выбери кейс</h2>
-    <div class="cases-grid" id="casesList"></div>
-
-    <div class="roulette-section">
-      <div id="selectedCaseTitle" style="font-weight: 700; font-size: 18px;">Кейс «Новичок»</div>
-      <div class="roulette-window" id="rouletteWindow">
-        <div class="roulette-pointer"></div>
-        <div class="roulette-track" id="rouletteTrack"></div>
-      </div>
-      <button class="btn-open" id="openBtn" onclick="spinCase()">ОТКРЫТЬ ЗА 100 ₽</button>
-    </div>
-
-    <h2>Содержимое кейса</h2>
-    <div class="items-grid" id="caseContents"></div>
-
-    <h2>Твой инвентарь (<span id="invCount">0</span>)</h2>
-    <div class="items-grid" id="inventoryGrid"></div>
+    <div class="st" id="s">Выбери ставку и крути</div>
+    <button class="go" id="g" onclick="spin()">АПГРЕЙД ЗА 100 ₽</button>
   </div>
-
-  <div class="modal" id="winModal">
-    <div class="modal-box">
-      <div style="color: var(--muted); font-size: 13px;">Тебе выпало:</div>
-      <div class="modal-emoji" id="winEmoji">🔫</div>
-      <div id="winName" style="font-weight: 800; font-size: 18px;">AK-47 | Красная линия</div>
-      <div id="winPrice" style="color: #4ade80; font-weight: 700; margin-top: 4px;">450 ₽</div>
-      <div class="modal-actions">
-        <button class="btn-keep" onclick="closeModal()">В инвентарь</button>
-        <button class="btn-sell-now" id="sellNowBtn">Продать</button>
+  <div class="card">
+    <div class="grp">
+      <label><span>Сумма апгрейда (₽)</span><span style="color:var(--gold);cursor:pointer" onclick="setB(bal)">Макс</span></label>
+      <input type="number" id="in" value="100" oninput="bet=Math.max(0,Math.floor(+this.value||0));upd()">
+      <div class="row" id="rb">
+        <button class="btn" onclick="setB(50)">50 ₽</button>
+        <button class="btn act" onclick="setB(100)">100 ₽</button>
+        <button class="btn" onclick="setB(200)">200 ₽</button>
       </div>
     </div>
+    <div class="grp">
+      <label><span>Множитель</span></label>
+      <div class="row" id="rm">
+        <button class="btn act" onclick="setM(2)">x2</button>
+        <button class="btn" onclick="setM(3)">x3</button>
+        <button class="btn" onclick="setM(10)">x10</button>
+      </div>
+    </div>
+    <div class="grp" style="margin:0">
+      <label><span>Или шанс победы</span></label>
+      <div class="row" id="rc">
+        <button class="btn" onclick="setC(30)">30%</button>
+        <button class="btn" onclick="setC(50)">50%</button>
+        <button class="btn" onclick="setC(75)">75%</button>
+      </div>
+    </div>
   </div>
-
-  <script>
-    const CASES = [
-      {
-        id: 'starter',
-        name: 'Кейс «Новичок»',
-        price: 100,
-        icon: '📦',
-        items: [
-          { name: 'P250 | Песчаная буря', price: 35, emoji: '🔫', rarity: 'blue', chance: 45 },
-          { name: 'MP9 | Утечка', price: 75, emoji: '🔫', rarity: 'blue', chance: 30 },
-          { name: 'Glock-18 | Водяной', price: 180, emoji: '🔫', rarity: 'purple', chance: 15 },
-          { name: 'AK-47 | Красная линия', price: 450, emoji: '🔥', rarity: 'pink', chance: 8 },
-          { name: 'AWP | Азимов', price: 1600, emoji: '⚡', rarity: 'red', chance: 2 }
-        ]
-      },
-      {
-        id: 'pro',
-        name: 'Кейс «Мажор»',
-        price: 500,
-        icon: '💼',
-        items: [
-          { name: 'USP-S | Извилины', price: 220, emoji: '🔫', rarity: 'purple', chance: 40 },
-          { name: 'M4A1-S | Поток информации', price: 650, emoji: '💎', rarity: 'pink', chance: 32 },
-          { name: 'Desert Eagle | Пламя', price: 1400, emoji: '🔥', rarity: 'red', chance: 18 },
-          { name: 'AWP | Гунгнир', price: 3500, emoji: '⚡', rarity: 'red', chance: 7 },
-          { name: 'Нож-бабочка | Градиент', price: 9500, emoji: '🔪', rarity: 'gold', chance: 3 }
-        ]
-      },
-      {
-        id: 'knife',
-        name: 'Ножевой кейс',
-        price: 2000,
-        icon: '👑',
-        items: [
-          { name: 'Наваха | Северный лес', price: 1100, emoji: '🗡️', rarity: 'red', chance: 45 },
-          { name: 'Штык-нож | Убийство', price: 2800, emoji: '🔪', rarity: 'gold', chance: 30 },
-          { name: 'Керамбит | Волны', price: 6200, emoji: '🔪', rarity: 'gold', chance: 18 },
-          { name: 'Перчатки | Порок', price: 12000, emoji: '🧤', rarity: 'gold', chance: 7 }
-        ]
-      }
-    ];
-
-    let balance = Number(localStorage.getItem('caser_balance'));
-    if (isNaN(balance) || localStorage.getItem('caser_balance') === null) balance = 1000;
-    let inventory = JSON.parse(localStorage.getItem('caser_inv')) || [];
-    let currentCase = CASES[0];
-    let isSpinning = false;
-   
+</div>
+<script>
+let bal=Number(localStorage.getItem('ng_b'));if(isNaN(bal)||localStorage.getItem('ng_b')===null)bal=1000;
+let bet=100,md='m',val=2,ch=47.5,ml=2,sp=false,rot=0;
+function sv(){localStorage.setItem('ng_b',bal);document.getElementById('b').textContent=Math.floor(bal)+' ₽'}
+function add(){if(!sp){bal+=500;sv()}}
+function setB(v){if(!sp){bet=Math.max(1,Math.floor(v));document.getElementById('in').value=bet;upd()}}
+function setM(m){if(!sp){md='m';val=m;upd()}}
+function setC(c){if(!sp){md='c';val=c;upd()}}
+function upd(){
+  document.querySelectorAll('#rb .btn').forEach(e=>e.classList.toggle('act',parseInt(e.textContent)===bet));
+  document.querySelectorAll('#rm .btn').forEach(e=>e.classList.toggle('act',md==='m'&&e.textContent==='x'+val));
+  document.querySelectorAll('#rc .btn').forEach(e=>e.classList.toggle('actg',md==='c'&&parseInt(e.textContent)===val));
+  if(md==='m'){ml=val;ch=+(95/val).toFixed(1)}else{ch=val;ml=+(95/val).toFixed(2)}
+  let deg=(ch/100)*360,pw=Math.round(bet*ml);
+  document.getElementById('r').style.background=`conic-gradient(var(--grn) 0deg ${deg}deg,#1f273a ${deg}deg 360deg)`;
+  document.getElementById('c').textContent=ch+'%';
+  document.getElementById('w').textContent='Выигрыш: '+pw+' ₽';
+  document.getElementById('g').textContent='АПГРЕЙД ЗА '+bet+' ₽';
+}
+function spin(){
+  if(sp)return;if(bet<=0)return alert('Введи сумму!');if(bet>bal)return alert('Не хватает баланса! Нажми +500');
+  sp=true;bal-=bet;sv();document.getElementById('g').disabled=true;
+  let st=document.getElementById('s');st.className='st';st.textContent='Крутим...';
+  let lim=(ch/100)*360,ang=Math.random()*360,ok=ang<=lim,d=ang-(rot%360);if(d<0)d+=360;rot+=1800+d;
+  let o=document.getElementById('o');o.style.transition='transform 3.5s cubic-bezier(.12,.85,.22,1)';o.style.transform=`rotate(${rot}deg)`;
+  setTimeout(()=>{
+    sp=false;document.getElementById('g').disabled=false;
+    if(ok){let p=Math.round(bet*ml);bal+=p;sv();st.className='st win';st.textContent='ПОБЕДА! +'+p+' ₽'}
+    else{st.className='st lose';st.textContent='НЕ ПОВЕЗЛО! Мимо зелёной зоны'}
+  },3600);
+}
+sv();upd();
+</script>
+</body>
+</html>
