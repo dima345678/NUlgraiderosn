@@ -1,110 +1,40 @@
-<!DOCTYPE html>
-<html lang="ru">
-<head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>NULGRAIDER</title>
-<style>
-:root{--bg:#0c0f16;--card:#151a26;--light:#1e2536;--brd:#283147;--gold:#ffd700;--grn:#22c55e;--red:#ef4444;--txt:#f3f4f6;--mut:#9ca3af}
-*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,-apple-system,sans-serif}
-body{background:var(--bg);color:var(--txt);padding-bottom:30px}
-header{background:#111520;border-bottom:1px solid var(--brd);padding:14px 16px;display:flex;justify-content:space-between;align-items:center}
-.logo{font-size:21px;font-weight:900;letter-spacing:1px}.nul{color:var(--gold);text-shadow:0 0 12px rgba(255,215,0,.4)}.grd{color:#fff}
-.bal{display:flex;align-items:center;gap:8px;background:var(--light);padding:6px 10px;border-radius:10px;border:1px solid var(--brd);font-weight:800;color:var(--grn)}
-.topup{background:var(--gold);color:#000;border:none;border-radius:6px;padding:4px 8px;font-weight:800;cursor:pointer}
-.box{max-width:500px;margin:0 auto;padding:16px 14px}
-.card{background:var(--card);border:1px solid var(--brd);border-radius:18px;padding:20px 14px;margin-bottom:14px;text-align:center}
-.wheel{position:relative;width:240px;height:240px;margin:0 auto 14px;display:flex;align-items:center;justify-content:center}
-.ring{position:absolute;inset:0;border-radius:50%;background:conic-gradient(var(--grn) 0deg 171deg,#1f273a 171deg 360deg)}
-.inner{position:relative;width:196px;height:196px;border-radius:50%;background:#10141f;border:2px solid var(--brd);display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:2}
-.ch{font-size:32px;font-weight:900}.wp{font-size:13px;color:var(--gold);font-weight:700;margin-top:4px}
-.orbit{position:absolute;inset:-8px;border-radius:50%;z-index:5;pointer-events:none}
-.ptr{position:absolute;top:-4px;left:50%;transform:translateX(-50%);border-left:11px solid transparent;border-right:11px solid transparent;border-top:20px solid var(--gold);filter:drop-shadow(0 0 6px var(--gold))}
-.st{min-height:24px;font-weight:800;font-size:15px;margin-bottom:12px}.win{color:var(--grn)}.lose{color:var(--red)}
-.go{width:100%;padding:14px;border:none;border-radius:12px;background:linear-gradient(135deg,#ffd700,#f59e0b);color:#000;font-size:16px;font-weight:900;cursor:pointer}
+:root{--bg:#0c0f16;--card:#151a26;--lt:#1e2536;--brd:#283147;--gld:#ffd700;--grn:#22c55e;--red:#ef4444;--mut:#9ca3af}
+*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,sans-serif}
+body{background:var(--bg);color:#f3f4f6;padding-bottom:24px}
+header{background:#111520;border-bottom:1px solid var(--brd);padding:10px 14px;display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap}
+.logo{font-size:19px;font-weight:900}.nul{color:var(--gld)}.grd{color:#fff}
+.hr{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.bw{display:flex;align-items:center;gap:6px;background:var(--lt);padding:4px 7px 4px 10px;border-radius:9px;border:1px solid var(--brd)}
+.bal{font-weight:800;font-size:13px;color:var(--grn)}
+.db{background:var(--grn);color:#000;border:0;border-radius:6px;padding:4px 8px;font-weight:800;font-size:11px;cursor:pointer}
+.ab{background:#283147;color:var(--gld);border:1px solid #3b4766;border-radius:8px;padding:5px 8px;font-weight:800;font-size:12px;cursor:pointer;position:relative}
+.bdg{position:absolute;top:-5px;right:-5px;background:var(--red);color:#fff;font-size:10px;padding:1px 5px;border-radius:9px}
+.gb,.pp{display:flex;align-items:center;gap:5px;border-radius:8px;padding:5px 9px;font-weight:700;font-size:12px;cursor:pointer}
+.gb{background:#fff;color:#111;border:0}.pp{background:var(--lt);border:1px solid var(--brd);color:#fff}
+.ava{width:20px;height:20px;border-radius:50%;background:var(--gld);color:#000;font-weight:900;font-size:11px;display:flex;align-items:center;justify-content:center}
+.box{max-width:480px;margin:0 auto;padding:14px}
+.card{background:var(--card);border:1px solid var(--brd);border-radius:16px;padding:18px 14px;margin-bottom:12px;text-align:center}
+.whl{position:relative;width:230px;height:230px;margin:0 auto 12px;display:flex;align-items:center;justify-content:center}
+.rng{position:absolute;inset:0;border-radius:50%;background:conic-gradient(var(--grn) 0deg 171deg,#1f273a 171deg 360deg)}
+.inn{position:relative;width:186px;height:186px;border-radius:50%;background:#10141f;border:2px solid var(--brd);display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:2}
+.ch{font-size:30px;font-weight:900}.wp{font-size:13px;color:var(--gld);font-weight:700;margin-top:3px}
+.orb{position:absolute;inset:-8px;border-radius:50%;z-index:5;pointer-events:none}
+.ptr{position:absolute;top:-4px;left:50%;transform:translateX(-50%);border-left:11px solid transparent;border-right:11px solid transparent;border-top:20px solid var(--gld)}
+.st{min-height:22px;font-weight:800;font-size:14px;margin-bottom:10px}.win{color:var(--grn)}.lose{color:var(--red)}
+.go{width:100%;padding:13px;border:0;border-radius:11px;background:linear-gradient(135deg,#ffd700,#f59e0b);color:#000;font-size:16px;font-weight:900;cursor:pointer}
 .go:disabled{opacity:.5}
-.grp{text-align:left;margin-bottom:14px}.grp label{display:flex;justify-content:space-between;font-size:13px;color:var(--mut);margin-bottom:6px;font-weight:600}
-input{width:100%;background:#0d111a;border:1px solid var(--brd);border-radius:10px;padding:11px;color:#fff;font-size:16px;font-weight:800;margin-bottom:8px;outline:none}
+.grp{text-align:left;margin-bottom:12px}.grp label{display:flex;justify-content:space-between;font-size:12px;color:var(--mut);margin-bottom:5px;font-weight:600}
+input{width:100%;background:#0d111a;border:1px solid var(--brd);border-radius:9px;padding:10px;color:#fff;font-size:15px;font-weight:800;outline:0}
 .row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.btn{background:var(--light);border:1px solid var(--brd);color:#fff;padding:10px;border-radius:10px;font-weight:700;cursor:pointer}
-.btn.act{border-color:var(--gold);color:var(--gold);background:rgba(255,215,0,.15)}
+.btn{background:var(--lt);border:1px solid var(--brd);color:#fff;padding:9px;border-radius:9px;font-weight:700;cursor:pointer}
+.btn.act{border-color:var(--gld);color:var(--gld);background:rgba(255,215,0,.15)}
 .btn.actg{border-color:var(--grn);color:var(--grn);background:rgba(34,197,94,.15)}
-</style>
-</head>
-<body>
-<header>
-  <div class="logo"><span class="nul">NUL</span><span class="grd">GRAIDER</span></div>
-  <div class="bal"><span id="b">1000 ₽</span><button class="topup" onclick="add()">+500</button></div>
-</header>
-<div class="box">
-  <div class="card">
-    <div class="wheel">
-      <div class="ring" id="r"></div>
-      <div class="orbit" id="o"><div class="ptr"></div></div>
-      <div class="inner"><div class="ch" id="c">47.5%</div><div class="wp" id="w">Выигрыш: 200 ₽</div></div>
-    </div>
-    <div class="st" id="s">Выбери ставку и крути</div>
-    <button class="go" id="g" onclick="spin()">АПГРЕЙД ЗА 100 ₽</button>
-  </div>
-  <div class="card">
-    <div class="grp">
-      <label><span>Сумма апгрейда (₽)</span><span style="color:var(--gold);cursor:pointer" onclick="setB(bal)">Макс</span></label>
-      <input type="number" id="in" value="100" oninput="bet=Math.max(0,Math.floor(+this.value||0));upd()">
-      <div class="row" id="rb">
-        <button class="btn" onclick="setB(50)">50 ₽</button>
-        <button class="btn act" onclick="setB(100)">100 ₽</button>
-        <button class="btn" onclick="setB(200)">200 ₽</button>
-      </div>
-    </div>
-    <div class="grp">
-      <label><span>Множитель</span></label>
-      <div class="row" id="rm">
-        <button class="btn act" onclick="setM(2)">x2</button>
-        <button class="btn" onclick="setM(3)">x3</button>
-        <button class="btn" onclick="setM(10)">x10</button>
-      </div>
-    </div>
-    <div class="grp" style="margin:0">
-      <label><span>Или шанс победы</span></label>
-      <div class="row" id="rc">
-        <button class="btn" onclick="setC(30)">30%</button>
-        <button class="btn" onclick="setC(50)">50%</button>
-        <button class="btn" onclick="setC(75)">75%</button>
-      </div>
-    </div>
-  </div>
-</div>
-<script>
-let bal=Number(localStorage.getItem('ng_b'));if(isNaN(bal)||localStorage.getItem('ng_b')===null)bal=1000;
-let bet=100,md='m',val=2,ch=47.5,ml=2,sp=false,rot=0;
-function sv(){localStorage.setItem('ng_b',bal);document.getElementById('b').textContent=Math.floor(bal)+' ₽'}
-function add(){if(!sp){bal+=500;sv()}}
-function setB(v){if(!sp){bet=Math.max(1,Math.floor(v));document.getElementById('in').value=bet;upd()}}
-function setM(m){if(!sp){md='m';val=m;upd()}}
-function setC(c){if(!sp){md='c';val=c;upd()}}
-function upd(){
-  document.querySelectorAll('#rb .btn').forEach(e=>e.classList.toggle('act',parseInt(e.textContent)===bet));
-  document.querySelectorAll('#rm .btn').forEach(e=>e.classList.toggle('act',md==='m'&&e.textContent==='x'+val));
-  document.querySelectorAll('#rc .btn').forEach(e=>e.classList.toggle('actg',md==='c'&&parseInt(e.textContent)===val));
-  if(md==='m'){ml=val;ch=+(95/val).toFixed(1)}else{ch=val;ml=+(95/val).toFixed(2)}
-  let deg=(ch/100)*360,pw=Math.round(bet*ml);
-  document.getElementById('r').style.background=`conic-gradient(var(--grn) 0deg ${deg}deg,#1f273a ${deg}deg 360deg)`;
-  document.getElementById('c').textContent=ch+'%';
-  document.getElementById('w').textContent='Выигрыш: '+pw+' ₽';
-  document.getElementById('g').textContent='АПГРЕЙД ЗА '+bet+' ₽';
-}
-function spin(){
-  if(sp)return;if(bet<=0)return alert('Введи сумму!');if(bet>bal)return alert('Не хватает баланса! Нажми +500');
-  sp=true;bal-=bet;sv();document.getElementById('g').disabled=true;
-  let st=document.getElementById('s');st.className='st';st.textContent='Крутим...';
-  let lim=(ch/100)*360,ang=Math.random()*360,ok=ang<=lim,d=ang-(rot%360);if(d<0)d+=360;rot+=1800+d;
-  let o=document.getElementById('o');o.style.transition='transform 3.5s cubic-bezier(.12,.85,.22,1)';o.style.transform=`rotate(${rot}deg)`;
-  setTimeout(()=>{
-    sp=false;document.getElementById('g').disabled=false;
-    if(ok){let p=Math.round(bet*ml);bal+=p;sv();st.className='st win';st.textContent='ПОБЕДА! +'+p+' ₽'}
-    else{st.className='st lose';st.textContent='НЕ ПОВЕЗЛО! Мимо зелёной зоны'}
-  },3600);
-}
-sv();upd();
-</script>
-</body>
-</html>
+.mod{display:none;position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:50;align-items:center;justify-content:center;padding:14px}
+.mod.show{display:flex}
+.mb{background:var(--card);border:1px solid var(--brd);border-radius:14px;padding:16px;width:100%;max-width:340px;text-align:center}
+.mb h3{margin-bottom:6px;font-size:17px}.mb p{font-size:12px;color:var(--mut);margin-bottom:10px}.mb input{margin-bottom:8px}
+.qb{background:#fff;padding:8px;border-radius:10px;display:inline-block;margin-bottom:8px}.qb img{width:150px;height:150px;display:block}
+.rb{background:#0d111a;border:1px solid var(--brd);border-radius:9px;padding:8px 10px;font-size:13px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center}
+.cb{background:var(--gld);color:#000;border:0;border-radius:6px;padding:5px 9px;font-weight:800;font-size:11px;cursor:pointer}
+.ma{display:flex;gap:8px;margin-top:8px}.ma button{flex:1;padding:10px;border:0;border-radius:8px;font-weight:800;cursor:pointer}
+.ri{background:#0d111a;border:1px solid var(--brd);border-radius:9px;padding:9px;margin-bottom:8px;font-size:13px;text-align:left}
