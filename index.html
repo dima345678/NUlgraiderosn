@@ -1,72 +1,96 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>NULGRAIDER</title>
-  <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>NULGRAIDER</title>
+<style>
+:root{--bg:#0c0f16;--c:#151a26;--l:#1e2536;--b:#283147;--g:#ffd700;--gr:#22c55e;--r:#ef4444;--m:#9ca3af}
+*{box-sizing:border-box;margin:0;padding:0;font-family:sans-serif}
+body{background:var(--bg);color:#f3f4f6;padding-bottom:24px}
+header{background:#111520;border-bottom:1px solid var(--b);padding:10px 14px;display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap}
+.logo{font-size:19px;font-weight:900}.nul{color:var(--g)}.grd{color:#fff}
+.hr{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.bw{display:flex;align-items:center;gap:6px;background:var(--l);padding:4px 7px 4px 10px;border-radius:9px;border:1px solid var(--b)}
+.bal{font-weight:800;font-size:13px;color:var(--gr)}
+.db{background:var(--gr);color:#000;border:0;border-radius:6px;padding:4px 8px;font-weight:800;font-size:11px;cursor:pointer}
+.ab{background:#283147;color:var(--g);border:1px solid #3b4766;border-radius:8px;padding:5px 8px;font-weight:800;font-size:12px;cursor:pointer;position:relative}
+.bdg{position:absolute;top:-5px;right:-5px;background:var(--r);color:#fff;font-size:10px;padding:1px 5px;border-radius:9px}
+.gb,.pp{display:flex;align-items:center;gap:5px;border-radius:8px;padding:5px 9px;font-weight:700;font-size:12px;cursor:pointer}
+.gb{background:#fff;color:#111;border:0}.pp{background:var(--l);border:1px solid var(--b);color:#fff}
+.ava{width:20px;height:20px;border-radius:50%;background:var(--g);color:#000;font-weight:900;font-size:11px;display:flex;align-items:center;justify-content:center}
+.box{max-width:480px;margin:0 auto;padding:14px}
+.card{background:var(--c);border:1px solid var(--b);border-radius:16px;padding:18px 14px;margin-bottom:12px;text-align:center}
+  .whl{position:relative;width:230px;height:230px;margin:0 auto 12px;display:flex;align-items:center;justify-content:center}
+.rng{position:absolute;inset:0;border-radius:50%;background:conic-gradient(var(--gr) 0deg 171deg,#1f273a 171deg 360deg)}
+.inn{position:relative;width:186px;height:186px;border-radius:50%;background:#10141f;border:2px solid var(--b);display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:2}
+.ch{font-size:30px;font-weight:900}.wp{font-size:13px;color:var(--g);font-weight:700;margin-top:3px}
+.orb{position:absolute;inset:-8px;border-radius:50%;z-index:5;pointer-events:none}
+.ptr{position:absolute;top:-4px;left:50%;transform:translateX(-50%);border-left:11px solid transparent;border-right:11px solid transparent;border-top:20px solid var(--g)}
+.st{min-height:22px;font-weight:800;font-size:14px;margin-bottom:10px}.win{color:var(--gr)}.lose{color:var(--r)}
+.go{width:100%;padding:13px;border:0;border-radius:11px;background:linear-gradient(135deg,#ffd700,#f59e0b);color:#000;font-size:16px;font-weight:900;cursor:pointer}
+.go:disabled{opacity:.5}
+.grp{text-align:left;margin-bottom:12px}.grp label{display:flex;justify-content:space-between;font-size:12px;color:var(--m);margin-bottom:5px;font-weight:600}
+input{width:100%;background:#0d111a;border:1px solid var(--b);border-radius:9px;padding:10px;color:#fff;font-size:15px;font-weight:800;outline:0}
+.row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.btn{background:var(--l);border:1px solid var(--b);color:#fff;padding:9px;border-radius:9px;font-weight:700;cursor:pointer}
+.btn.act{border-color:var(--g);color:var(--g);background:rgba(255,215,0,.15)}
+.btn.actg{border-color:var(--gr);color:var(--gr);background:rgba(34,197,94,.15)}
+.mod{display:none;position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:50;align-items:center;justify-content:center;padding:14px}
+.mod.show{display:flex}
+.mb{background:var(--c);border:1px solid var(--b);border-radius:14px;padding:16px;width:100%;max-width:340px;text-align:center}
+.mb h3{margin-bottom:6px;font-size:17px}.mb p{font-size:12px;color:var(--m);margin-bottom:10px}.mb input{margin-bottom:8px}
+.qb{background:#fff;padding:8px;border-radius:10px;display:inline-block;margin-bottom:8px}.qb img{width:150px;height:150px;display:block}
+.rb{background:#0d111a;border:1px solid var(--b);border-radius:9px;padding:8px 10px;font-size:13px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center}
+.cb{background:var(--g);color:#000;border:0;border-radius:6px;padding:5px 9px;font-weight:800;font-size:11px;cursor:pointer}
+.ma{display:flex;gap:8px;margin-top:8px}.ma button{flex:1;padding:10px;border:0;border-radius:8px;font-weight:800;cursor:pointer}
+.ri{background:#0d111a;border:1px solid var(--b);border-radius:9px;padding:9px;margin-bottom:8px;font-size:13px;text-align:left}
+</style>
 </head>
 <body>
-
 <header>
   <div class="logo"><span class="nul">NUL</span><span class="grd">GRAIDER</span></div>
   <div class="hr">
-    <div class="bw">
-      <span class="bal" id="b">0 ₽</span>
-      <button class="db" onclick="openDep()">Пополнить баланс</button>
-    </div>
-    <button class="ab" onclick="openAdm()">
-      Админ<span class="bdg" id="bg" style="display:none">0</span>
-    </button>
+    <div class="bw"><span class="bal" id="b">0 ₽</span><button class="db" onclick="openDep()">Пополнить баланс</button></div>
+    <button class="ab" onclick="openAdm()">Админ<span class="bdg" id="bg" style="display:none">0</span></button>
     <div id="au"></div>
   </div>
 </header>
-
 <div class="box">
   <div class="card">
-    <div class="whl">
-      <div class="rng" id="r"></div>
-      <div class="orb" id="o"><div class="ptr"></div></div>
-      <div class="inn">
-        <div class="ch" id="c">47.5%</div>
-        <div class="wp" id="w">Выигрыш: 200 ₽</div>
-      </div>
-    </div>
+    <div class="whl"><div class="rng" id="r"></div><div class="orb" id="o"><div class="ptr"></div></div><div class="inn"><div class="ch" id="c">47.5%</div><div class="wp" id="w">Выигрыш: 200 ₽</div></div></div>
     <div class="st" id="s">Пополни баланс, настрой ставку и жми «Апгрейд»</div>
     <button class="go" id="g" onclick="spin()">АПГРЕЙД</button>
   </div>
-
   <div class="card">
-    <div class="grp">
-      <label>
-        <span>Сумма для апгрейда</span>
-        <span style="color:var(--gld);cursor:pointer" onclick="setB(bal)">Макс</span>
-      </label>
-      <input type="number" id="in" value="100" oninput="bet=Math.max(0,Math.floor(+this.value||0));upd()">
-    </div>
-    <div class="grp">
-      <label><span>Множитель</span></label>
-      <div class="row" id="rm">
-        <button class="btn act" onclick="setM(2)">x2</button>
-        <button class="btn" onclick="setM(3)">x3</button>
-        <button class="btn" onclick="setM(10)">x10</button>
-      </div>
-    </div>
-    <div class="grp" style="margin:0">
-      <label><span>Или шанс победы</span></label>
-      <div class="row" id="rc">
-        <button class="btn" onclick="setC(30)">30%</button>
-        <button class="btn" onclick="setC(50)">50%</button>
-        <button class="btn" onclick="setC(75)">75%</button>
-      </div>
-    </div>
+    <div class="grp"><label><span>Сумма для апгрейда</span><span style="color:var(--g);cursor:pointer" onclick="setB(bal)">Макс</span></label><input type="number" id="in" value="100" oninput="bet=Math.max(0,Math.floor(+this.value||0));upd()"></div>
+    <div class="grp"><label><span>Множитель</span></label><div class="row" id="rm"><button class="btn act" onclick="setM(2)">x2</button><button class="btn" onclick="setM(3)">x3</button><button class="btn" onclick="setM(10)">x10</button></div></div>
+    <div class="grp" style="margin:0"><label><span>Или шанс победы</span></label><div class="row" id="rc"><button class="btn" onclick="setC(30)">30%</button><button class="btn" onclick="setC(50)">50%</button><button class="btn" onclick="setC(75)">75%</button></div></div>
   </div>
 </div>
-
-<div class="mod" id="md" onclick="if(event.target===this)cl()">
-  <div class="mb" id="mc"></div>
-</div>
-
-<script src="script.js"></script>
+<div class="mod" id="md" onclick="if(event.target===this)cl()"><div class="mb" id="mc"></div></div>
+<script>
+const PASS='2255',PH='+7 (952) 102-86-95',RAW='89521028695';
+let bal=Number(localStorage.getItem('ng_b2'))||0,usr=JSON.parse(localStorage.getItem('ng_u')||'null'),reqs=JSON.parse(localStorage.getItem('ng_rq')||'[]'),bet=100,md='m',val=2,ch=47.5,ml=2,sp=0,rot=0,ac=null;
+function snd(t){try{if(!ac)ac=new(window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();let n=ac.currentTime;if(t===0){let o=ac.createOscillator(),g=ac.createGain();o.type='triangle';o.frequency.setValueAtTime(750,n);o.frequency.exponentialRampToValueAtTime(180,n+.035);g.gain.setValueAtTime(.18,n);g.gain.exponentialRampToValueAtTime(.001,n+.035);o.connect(g);g.connect(ac.destination);o.start();o.stop(n+.04)}else if(t===1){[523,659,784,1046].forEach((f,i)=>{let o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;g.gain.setValueAtTime(.2,n+i*.09);g.gain.exponentialRampToValueAtTime(.001,n+i*.09+.3);o.connect(g);g.connect(ac.destination);o.start(n+i*.09);o.stop(n+i*.09+.31)})}else{[220,165].forEach((f,i)=>{let o=ac.createOscillator(),g=ac.createGain();o.type='sawtooth';o.frequency.value=f;g.gain.setValueAtTime(.15,n+i*.18);g.gain.exponentialRampToValueAtTime(.001,n+i*.18+.28);o.connect(g);g.connect(ac.destination);o.start(n+i*.18);o.stop(n+i*.18+.3)})}}catch(e){}}
+function sv(){localStorage.setItem('ng_b2',bal);localStorage.setItem('ng_rq',JSON.stringify(reqs));document.getElementById('b').textContent=Math.floor(bal)+' ₽';let g=document.getElementById('bg');g.style.display=reqs.length?'inline-block':'none';g.textContent=reqs.length}
+function setB(v){if(!sp){bet=Math.max(1,Math.floor(v));document.getElementById('in').value=bet;upd()}}
+function setM(m){if(!sp){md='m';val=m;upd()}}
+function setC(c){if(!sp){md='c';val=c;upd()}}
+function upd(){document.querySelectorAll('#rm .btn').forEach(e=>e.classList.toggle('act',md==='m'&&e.textContent==='x'+val));document.querySelectorAll('#rc .btn').forEach(e=>e.classList.toggle('actg',md==='c'&&parseInt(e.textContent)===val));if(md==='m'){ml=val;ch=+(95/val).toFixed(1)}else{ch=val;ml=+(95/val).toFixed(2)}let d=(ch/100)*360;document.getElementById('r').style.background=`conic-gradient(var(--gr) 0deg ${d}deg,#1f273a ${d}deg 360deg)`;document.getElementById('c').textContent=ch+'%';document.getElementById('w').textContent='Выигрыш: '+Math.round(bet*ml)+' ₽'}
+function spin(){if(sp)return;if(bet<=0)return alert('Введи сумму!');if(bet>bal)return openDep();sp=1;bal-=bet;sv();document.getElementById('g').disabled=1;let st=document.getElementById('s');st.className='st';st.textContent='Крутим...';let lim=(ch/100)*360,ang=Math.random()*360,ok=ang<=lim,sr=rot,d=ang-(rot%360);if(d<0)d+=360;let tr=rot+1800+d,t0=performance.now(),ls=Math.floor(sr/18);function an(now){let p=Math.min(1,(now-t0)/3600),cur=sr+(tr-sr)*(1-Math.pow(1-p,4));document.getElementById('o').style.transform=`rotate(${cur}deg)`;let s=Math.floor(cur/18);if(s!==ls){ls=s;snd(0)}if(p<1)requestAnimationFrame(an);else{rot=tr;sp=0;document.getElementById('g').disabled=0;if(ok){let w=Math.round(bet*ml);bal+=w;sv();snd(1);st.className='st win';st.textContent='ПОБЕДА! +'+w+' ₽'}else{snd(2);st.className='st lose';st.textContent='НЕ ПОВЕЗЛО! Мимо зелёной зоны'}}}requestAnimationFrame(an)}
+function cp(b){navigator.clipboard.writeText(RAW).then(()=>{b.textContent='Скопировано!';setTimeout(()=>b.textContent='Копировать',1500)}).catch(()=>alert(PH))}
+function openDep(){if(sp)return;let q='https://qrserver.com`<h3>Пополнение по СБП / QR</h3><p>Переведи сумму по номеру или QR-коду и нажми «Я перевёл»</p><div class="qb"><img src="${q}"></div><div class="rb"><div><div style="font-size:11px;color:var(--m)">Номер СБП:</div><b>${PH}</b></div><button class="cb" onclick="cp(this)">Копировать</button></div><input type="number" id="ds" value="500" placeholder="Сумма (₽)"><div class="ma"><button style="background:#283147;color:#fff" onclick="cl()">Отмена</button><button style="background:#22c55e;color:#000" onclick="sReq()">Я перевёл</button></div>`;document.getElementById('md').classList.add('show')}
+function sReq(){let s=Math.floor(+document.getElementById('ds').value||0);if(s<10)return alert('Минимум 10 ₽');let c=Math.floor(1000+Math.random()*9000);reqs.push({id:Date.now(),c:c,s:s,n:usr?usr.n:'Гость'});sv();document.getElementById('mc').innerHTML=`<h3 style="color:var(--g)">Заявка #${c} создана!</h3><p>Сумма: <b>${s} ₽</b>. Ожидайте подтверждения перевода администратором.</p><div class="ma"><button style="background:var(--g);color:#000" onclick="cl()">Понятно</button></div>`}
+function openAdm(){if(prompt('Пароль админа:')!==PASS)return alert('Неверный пароль!');rAdm();document.getElementById('md').classList.add('show')}
+function rAdm(){let h=reqs.length?reqs.map(r=>`<div class="ri"><div style="display:flex;justify-content:space-between;margin-bottom:6px"><b>#${r.c} (${r.n})</b><span style="color:var(--gr);font-weight:900">+${r.s} ₽</span></div><div class="ma"><button style="background:var(--gr);color:#000;padding:6px" onclick="app(${r.id})">Подтвердить</button><button style="background:var(--r);color:#fff;padding:6px" onclick="rej(${r.id})">Отклонить</button></div></div>`).join(''):'<p>Новых заявок нет.</p>';document.getElementById('mc').innerHTML=`<h3>Админ-панель</h3>${h}<div class="ma"><button style="background:#283147;color:#fff" onclick="cl()">Закрыть</button></div>`}
+function app(id){let i=reqs.findIndex(r=>r.id===id);if(i>-1){let s=reqs[i].s;bal+=s;reqs.splice(i,1);sv();snd(1);rAdm();let st=document.getElementById('s');st.className='st win';st.textContent='Депозит +'+s+' ₽ подтверждён!'}}
+function rej(id){reqs=reqs.filter(r=>r.id!==id);sv();rAdm()}
+function rAu(){document.getElementById('au').innerHTML=usr?`<button class="pp" onclick="oPr()"><span class="ava">${usr.n[0].toUpperCase()}</span><span>${usr.n}</span></button>`:`<button class="gb" onclick="oLg()"><b style="color:#4285F4">G</b> Войти</button>`}
+function oLg(){document.getElementById('mc').innerHTML=`<h3>Вход через Google</h3><p>Укажи имя для профиля</p><input id="gn" placeholder="Никнейм"><input id="gm" placeholder="Почта Google"><div class="ma"><button style="background:#283147;color:#fff" onclick="cl()">Отмена</button><button style="background:#ffd700;color:#000" onclick="dLg()">Войти</button></div>`;document.getElementById('md').classList.add('show')}
+function dLg(){usr={n:document.getElementById('gn').value.trim()||'Player',m:document.getElementById('gm').value.trim()||'user@gmail.com'};localStorage.setItem('ng_u',JSON.stringify(usr));rAu();cl()}
+function oPr(){document.getElementById('mc').innerHTML=`<h3>${usr.n}</h3><p>${usr.m}</p><div class="ma"><button style="background:#283147;color:#fff" onclick="cl()">Закрыть</button><button style="background:#ef4444;color:#fff" onclick="usr=null;localStorage.removeItem('ng_u');rAu();cl()">Выйти</button></div>`;document.getElementById('md').classList.add('show')}
+function cl(){document.getElementById('md').classList.remove('show')}
+sv();upd();rAu();
+</script>
 </body>
 </html>
